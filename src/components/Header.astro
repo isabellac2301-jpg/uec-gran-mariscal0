@@ -17,13 +17,13 @@
         <li><a href="/">Inicio</a></li>
         <li><a href="/nosotros">Nosotros</a></li>
         <li><a href="/oferta">Oferta Académica</a></li>
-        <li><a href="/noticias">Noticias</a></li>
         <li><a href="/actividades">Actividades</a></li>
         <li><a href="/contacto">Contacto</a></li>
       </ul>
     </nav>
   </div>
 </header>
+
 <style>
   .header { background: var(--color-bg-main); border-bottom: 2px solid var(--color-bg-alt); position: sticky; top: 0; z-index: 100; }
   .container { max-width: 1200px; margin: 0 auto; padding: var(--space-2); display: flex; justify-content: space-between; align-items: center; }
@@ -41,6 +41,7 @@
     .nav-list { flex-direction: row; gap: var(--space-3); }
   }
 </style>
+
 <script>
   const toggleBtn = document.querySelector('.menu-toggle');
   const nav = document.getElementById('main-nav');
