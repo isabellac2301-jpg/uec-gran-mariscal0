@@ -31,15 +31,14 @@ import Footer from '../components/Footer.astro';
     <!-- Revelación de Padrinos -->
     <section class="evento">
       <h2>Revelación de Padrinos (21 de Noviembre)</h2>
-      <p>Un momento especial para compartir en familia y celebrar nuestras tradiciones.</p>
+      <!-- AQUÍ ESTÁ EL TEXTO CAMBIADO -->
+      <p>Un momento especial para compartir en familia y celebrar la elección de nuestros padrinos.</p>
       <div class="galeria">
         <img src="https://raw.githubusercontent.com/isabellac2301-jpg/Imagenesculerasdecheche/main/IMG-20261204-WA0011(1).jpg" alt="Revelación de Padrinos 1" class="zoomable" loading="lazy" />
         <img src="https://raw.githubusercontent.com/isabellac2301-jpg/Imagenesculerasdecheche/main/IMG-20261204-WA0013.jpg" alt="Revelación de Padrinos 2" class="zoomable" loading="lazy" />
         <img src="https://raw.githubusercontent.com/isabellac2301-jpg/Imagenesculerasdecheche/main/IMG-20261204-WA0000.jpg" alt="Revelación de Padrinos 3" class="zoomable" loading="lazy" />
         <img src="https://raw.githubusercontent.com/isabellac2301-jpg/Imagenesculerasdecheche/main/IMG-20261204-WA0018.jpg" alt="Revelación de Padrinos 4" class="zoomable" loading="lazy" />
         <img src="https://raw.githubusercontent.com/isabellac2301-jpg/Imagenesculerasdecheche/main/IMG-20261204-WA0019.jpg" alt="Revelación de Padrinos 5" class="zoomable" loading="lazy" />
-        
-        <!-- AQUÍ ESTÁN LAS DOS FOTOS NUEVAS -->
         <img src="https://raw.githubusercontent.com/isabellac2301-jpg/Imagenesculerasdecheche/main/IMG-20261204-WA0033.jpg" alt="Revelación de Padrinos 6" class="zoomable" loading="lazy" />
         <img src="https://raw.githubusercontent.com/isabellac2301-jpg/Imagenesculerasdecheche/main/IMG-20261204-WA0031.jpg" alt="Revelación de Padrinos 7" class="zoomable" loading="lazy" />
       </div>
@@ -58,7 +57,6 @@ import Footer from '../components/Footer.astro';
   <Footer />
 
   <!-- SISTEMA DE ZOOM (MODAL) -->
-  <!-- Esta ventana está oculta hasta que se hace clic en una imagen -->
   <dialog id="image-modal" class="image-modal">
     <button id="close-dialog" class="close-btn" aria-label="Cerrar imagen">✖</button>
     <img id="modal-img" src="" alt="" />
@@ -75,17 +73,15 @@ import Footer from '../components/Footer.astro';
   .evento h2 { color: var(--color-primary); margin-bottom: var(--space-1); font-size: 1.5rem; }
   .evento p { color: #555; margin-bottom: var(--space-3); }
   
-  /* Galería de fotos responsiva */
   .galeria { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
   
-  /* Estilos de las imágenes y el cursor */
   .galeria img { 
     width: 100%; 
     height: 140px; 
     object-fit: cover; 
     border-radius: 6px; 
     transition: transform 0.3s, box-shadow 0.3s; 
-    cursor: pointer; /* Cambia el cursor para indicar que se puede tocar */
+    cursor: pointer;
   }
   
   .galeria img:hover { 
@@ -93,7 +89,6 @@ import Footer from '../components/Footer.astro';
     box-shadow: 0 4px 8px rgba(0,0,0,0.2);
   }
 
-  /* --- ESTILOS DEL MODAL (PANTALLA COMPLETA) --- */
   .image-modal {
     border: none;
     background: transparent;
@@ -106,27 +101,23 @@ import Footer from '../components/Footer.astro';
     display: flex;
     align-items: center;
     justify-content: center;
-    /* Fondo oscuro semitransparente */
     backdrop-filter: blur(5px);
     background-color: rgba(0, 0, 0, 0.85);
   }
 
-  /* Para que el modal no se muestre por defecto hasta que se abra */
   .image-modal:not([open]) {
     display: none;
   }
 
-  /* La imagen agrandada dentro del modal */
   .image-modal img {
     max-width: 95%;
-    max-height: 85vh; /* Ocupa el 85% de la pantalla como máximo */
+    max-height: 85vh;
     object-fit: contain;
     border-radius: 8px;
     box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-    animation: zoomIn 0.3s ease; /* Efecto de aparición */
+    animation: zoomIn 0.3s ease;
   }
 
-  /* Botón para cerrar (la X) */
   .close-btn {
     position: absolute;
     top: 20px;
@@ -157,28 +148,24 @@ import Footer from '../components/Footer.astro';
 </style>
 
 <script>
-  // Este script hace que funcione el zoom al tocar las imágenes
   document.addEventListener('DOMContentLoaded', () => {
     const modal = document.getElementById('image-modal');
     const modalImg = document.getElementById('modal-img');
     const closeBtn = document.getElementById('close-dialog');
     const zoomableImages = document.querySelectorAll('.zoomable');
 
-    // Cuando se hace clic en una imagen de la galería
     zoomableImages.forEach(img => {
       img.addEventListener('click', () => {
-        modalImg.src = img.src; // Pasa la imagen al modal
+        modalImg.src = img.src;
         modalImg.alt = img.alt;
-        modal.showModal(); // Abre la ventana modal
+        modal.showModal();
       });
     });
 
-    // Cuando se hace clic en la "X" para cerrar
     closeBtn.addEventListener('click', () => {
       modal.close();
     });
 
-    // Para cerrar tocando el fondo negro (fuera de la imagen)
     modal.addEventListener('click', (e) => {
       if (e.target === modal) {
         modal.close();
