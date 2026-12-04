@@ -21,10 +21,10 @@ import Footer from '../components/Footer.astro';
       <h2>Feria de Identidad (23 al 27 de Noviembre)</h2>
       <p>Una semana llena de cultura, tradición y aprendizaje sobre nuestras raíces.</p>
       <div class="galeria">
-        <img src="https://raw.githubusercontent.com/isabellac2301-jpg/Imagenesculerasdecheche/main/IMG-20261204-WA0009.jpg" alt="Feria de Identidad 1" loading="lazy" />
-        <img src="https://raw.githubusercontent.com/isabellac2301-jpg/Imagenesculerasdecheche/main/IMG-20261204-WA0001.jpg" alt="Feria de Identidad 2" loading="lazy" />
-        <img src="https://raw.githubusercontent.com/isabellac2301-jpg/Imagenesculerasdecheche/main/IMG-20261204-WA0008.jpg" alt="Feria de Identidad 3" loading="lazy" />
-        <img src="https://raw.githubusercontent.com/isabellac2301-jpg/Imagenesculerasdecheche/main/IMG-20261204-WA0002.jpg" alt="Feria de Identidad 4" loading="lazy" />
+        <img src="https://raw.githubusercontent.com/isabellac2301-jpg/Imagenesculerasdecheche/main/IMG-20261204-WA0009.jpg" alt="Feria de Identidad 1" class="zoomable" loading="lazy" />
+        <img src="https://raw.githubusercontent.com/isabellac2301-jpg/Imagenesculerasdecheche/main/IMG-20261204-WA0001.jpg" alt="Feria de Identidad 2" class="zoomable" loading="lazy" />
+        <img src="https://raw.githubusercontent.com/isabellac2301-jpg/Imagenesculerasdecheche/main/IMG-20261204-WA0008.jpg" alt="Feria de Identidad 3" class="zoomable" loading="lazy" />
+        <img src="https://raw.githubusercontent.com/isabellac2301-jpg/Imagenesculerasdecheche/main/IMG-20261204-WA0002.jpg" alt="Feria de Identidad 4" class="zoomable" loading="lazy" />
       </div>
     </section>
 
@@ -33,11 +33,15 @@ import Footer from '../components/Footer.astro';
       <h2>Revelación de Padrinos (21 de Noviembre)</h2>
       <p>Un momento especial para compartir en familia y celebrar nuestras tradiciones.</p>
       <div class="galeria">
-        <img src="https://raw.githubusercontent.com/isabellac2301-jpg/Imagenesculerasdecheche/main/IMG-20261204-WA0011(1).jpg" alt="Revelación de Padrinos 1" loading="lazy" />
-        <img src="https://raw.githubusercontent.com/isabellac2301-jpg/Imagenesculerasdecheche/main/IMG-20261204-WA0013.jpg" alt="Revelación de Padrinos 2" loading="lazy" />
-        <img src="https://raw.githubusercontent.com/isabellac2301-jpg/Imagenesculerasdecheche/main/IMG-20261204-WA0000.jpg" alt="Revelación de Padrinos 3" loading="lazy" />
-        <img src="https://raw.githubusercontent.com/isabellac2301-jpg/Imagenesculerasdecheche/main/IMG-20261204-WA0018.jpg" alt="Revelación de Padrinos 4" loading="lazy" />
-        <img src="https://raw.githubusercontent.com/isabellac2301-jpg/Imagenesculerasdecheche/main/IMG-20261204-WA0019.jpg" alt="Revelación de Padrinos 5" loading="lazy" />
+        <img src="https://raw.githubusercontent.com/isabellac2301-jpg/Imagenesculerasdecheche/main/IMG-20261204-WA0011(1).jpg" alt="Revelación de Padrinos 1" class="zoomable" loading="lazy" />
+        <img src="https://raw.githubusercontent.com/isabellac2301-jpg/Imagenesculerasdecheche/main/IMG-20261204-WA0013.jpg" alt="Revelación de Padrinos 2" class="zoomable" loading="lazy" />
+        <img src="https://raw.githubusercontent.com/isabellac2301-jpg/Imagenesculerasdecheche/main/IMG-20261204-WA0000.jpg" alt="Revelación de Padrinos 3" class="zoomable" loading="lazy" />
+        <img src="https://raw.githubusercontent.com/isabellac2301-jpg/Imagenesculerasdecheche/main/IMG-20261204-WA0018.jpg" alt="Revelación de Padrinos 4" class="zoomable" loading="lazy" />
+        <img src="https://raw.githubusercontent.com/isabellac2301-jpg/Imagenesculerasdecheche/main/IMG-20261204-WA0019.jpg" alt="Revelación de Padrinos 5" class="zoomable" loading="lazy" />
+        
+        <!-- AQUÍ ESTÁN LAS DOS FOTOS NUEVAS -->
+        <img src="https://raw.githubusercontent.com/isabellac2301-jpg/Imagenesculerasdecheche/main/IMG-20261204-WA0033.jpg" alt="Revelación de Padrinos 6" class="zoomable" loading="lazy" />
+        <img src="https://raw.githubusercontent.com/isabellac2301-jpg/Imagenesculerasdecheche/main/IMG-20261204-WA0031.jpg" alt="Revelación de Padrinos 7" class="zoomable" loading="lazy" />
       </div>
     </section>
 
@@ -46,12 +50,20 @@ import Footer from '../components/Footer.astro';
       <h2>Experimento Químico (3 de Diciembre)</h2>
       <p>Nuestros estudiantes de Media General demostrando su ingenio y amor por la ciencia.</p>
       <div class="galeria">
-        <img src="https://raw.githubusercontent.com/isabellac2301-jpg/Imagenesculerasdecheche/main/IMG-20261204-WA0007.jpg" alt="Experimento Químico" loading="lazy" />
+        <img src="https://raw.githubusercontent.com/isabellac2301-jpg/Imagenesculerasdecheche/main/IMG-20261204-WA0007.jpg" alt="Experimento Químico" class="zoomable" loading="lazy" />
       </div>
     </section>
 
   </main>
   <Footer />
+
+  <!-- SISTEMA DE ZOOM (MODAL) -->
+  <!-- Esta ventana está oculta hasta que se hace clic en una imagen -->
+  <dialog id="image-modal" class="image-modal">
+    <button id="close-dialog" class="close-btn" aria-label="Cerrar imagen">✖</button>
+    <img id="modal-img" src="" alt="" />
+  </dialog>
+
 </body>
 </html>
 
@@ -65,6 +77,112 @@ import Footer from '../components/Footer.astro';
   
   /* Galería de fotos responsiva */
   .galeria { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
-  .galeria img { width: 100%; height: 140px; object-fit: cover; border-radius: 6px; transition: transform 0.3s; cursor: pointer; }
-  .galeria img:hover { transform: scale(1.05); }
+  
+  /* Estilos de las imágenes y el cursor */
+  .galeria img { 
+    width: 100%; 
+    height: 140px; 
+    object-fit: cover; 
+    border-radius: 6px; 
+    transition: transform 0.3s, box-shadow 0.3s; 
+    cursor: pointer; /* Cambia el cursor para indicar que se puede tocar */
+  }
+  
+  .galeria img:hover { 
+    transform: scale(1.03); 
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  }
+
+  /* --- ESTILOS DEL MODAL (PANTALLA COMPLETA) --- */
+  .image-modal {
+    border: none;
+    background: transparent;
+    padding: 0;
+    max-width: 100vw;
+    max-height: 100vh;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* Fondo oscuro semitransparente */
+    backdrop-filter: blur(5px);
+    background-color: rgba(0, 0, 0, 0.85);
+  }
+
+  /* Para que el modal no se muestre por defecto hasta que se abra */
+  .image-modal:not([open]) {
+    display: none;
+  }
+
+  /* La imagen agrandada dentro del modal */
+  .image-modal img {
+    max-width: 95%;
+    max-height: 85vh; /* Ocupa el 85% de la pantalla como máximo */
+    object-fit: contain;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    animation: zoomIn 0.3s ease; /* Efecto de aparición */
+  }
+
+  /* Botón para cerrar (la X) */
+  .close-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: white;
+    color: #17255A;
+    border: none;
+    font-size: 1.5rem;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    z-index: 10;
+  }
+
+  .close-btn:hover {
+    background: #f0f0f0;
+  }
+
+  @keyframes zoomIn {
+    from { transform: scale(0.9); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
 </style>
+
+<script>
+  // Este script hace que funcione el zoom al tocar las imágenes
+  document.addEventListener('DOMContentLoaded', () => {
+    const modal = document.getElementById('image-modal');
+    const modalImg = document.getElementById('modal-img');
+    const closeBtn = document.getElementById('close-dialog');
+    const zoomableImages = document.querySelectorAll('.zoomable');
+
+    // Cuando se hace clic en una imagen de la galería
+    zoomableImages.forEach(img => {
+      img.addEventListener('click', () => {
+        modalImg.src = img.src; // Pasa la imagen al modal
+        modalImg.alt = img.alt;
+        modal.showModal(); // Abre la ventana modal
+      });
+    });
+
+    // Cuando se hace clic en la "X" para cerrar
+    closeBtn.addEventListener('click', () => {
+      modal.close();
+    });
+
+    // Para cerrar tocando el fondo negro (fuera de la imagen)
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        modal.close();
+      }
+    });
+  });
+</script>
