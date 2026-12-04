@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
 ---
 
 <!DOCTYPE html>
@@ -15,27 +16,108 @@ import Header from '../components/Header.astro';
   <main class="container">
     <h1>Sobre Nosotros</h1>
     
-    <h2>Nuestra Historia</h2>
-    <p>La institución nace en el año 2022, dando inicio al año escolar 2022-2023. Sus primeros pasos comenzaron en las instalaciones de la casa de sus gerentes y fundadores (Yudsibeys Graterol y su esposo Jhon Méndez), habilitando allí las primeras aulas antes de expandirse al espacio actual.</p>
-    
-    <h2>Nuestro Epónimo</h2>
-    <p>El nombre Unidad Educativa Colegio Gran Mariscal de Ayacucho rinde homenaje a figuras históricas de gran relevancia. Por un lado, destaca la figura de Fray Silvestre Zaragoza, personaje muy importante a nivel cultural y religioso en Yaguaraparo, y por otro, al Gran Mariscal de Ayacucho, Antonio José de Sucre, en honor a su destacada trayectoria y legado histórico.</p>
-    
-    <h2>Equipo Directivo</h2>
-    <ul>
-      <li>Odalys Monasterio - Directora</li>
-      <li>Maglene Martínez</li>
-      <li>Aura Brito</li>
-      <li>Mayerlin Alcalá</li>
-    </ul>
+    <section class="historia">
+      <h2>Nuestra Historia</h2>
+      <p>La institución nace en el año 2022, dando inicio al año escolar 2022-2023. Sus primeros pasos comenzaron en las instalaciones de la casa de sus gerentes y fundadores (Yudsibeys Graterol y su esposo Jhon Méndez), habilitando allí las primeras aulas antes de expandirse al espacio actual.</p>
+      <p>El nombre Unidad Educativa Colegio Gran Mariscal de Ayacucho rinde homenaje a figuras históricas de gran relevancia. Por un lado, destaca la figura de Fray Silvestre Zaragoza, personaje muy importante a nivel cultural y religioso en Yaguaraparo, y por otro, al Gran Mariscal de Ayacucho, Antonio José de Sucre, en honor a su destacada trayectoria y legado histórico.</p>
+    </section>
+
+    <section class="filosofia">
+      <h2>Misión Institucional</h2>
+      <p>La Unidad Educativa Colegio Gran Mariscal de Ayacucho, como institución, ofrece una propuesta educativa cuya finalidad es la formación integral del alumno y la alumna desde Maternal hasta Educación Media General. Está sustentada en las orientaciones y políticas educativas del Estado, así como en principios y valores cristianos y sociales, donde el equipo educativo tiene la corresponsabilidad de alcanzar una excelente formación ciudadana y una educación de calidad. Esto se logra reforzando los valores cristianos y formando equipos de trabajo para desarrollar contenidos que permitan a los estudiantes vivenciar y vincular lo pedagógico-cognitivo con la práctica cristiana. Asimismo, debe contar con la participación activa de la familia para fundamentar buenas bases académicas y lograr la autorrealización de ese bachiller que necesita la República; es decir, el hombre y la mujer capaces de desarrollar habilidades útiles para el país.</p>
+      
+      <h2>Visión Institucional</h2>
+      <p>La Unidad Educativa Colegio Gran Mariscal de Ayacucho siempre tendrá como meta principal formar integralmente a nuestros estudiantes, partiendo de su ser para llegar de manera más asertiva hasta su saber, basados en principios y valores cristianos. Asimismo, busca sustentar una auténtica búsqueda de la verdad (ciencia) y cultivar el amor en todos los aspectos y circunstancias, con el propósito de situar al alumno en una perspectiva totalizante, dinámica y ascendente en su relación con Dios, lo cual debe ser fruto de un proceso progresivo de descubrimiento interior que comience con la exploración y el reconocimiento de sí mismo.</p>
+
+      <h2>Valores y Principios</h2>
+      <h3>Valores Sociales</h3>
+      <p>En la Unidad Educativa Colegio Gran Mariscal de Ayacucho se practican la responsabilidad, la honradez, la libertad, el compromiso y los derechos humanos, todos encaminados al bien común y no al individualismo.</p>
+      
+      <h3>Principios</h3>
+      <p>La Unidad Educativa Colegio Gran Mariscal de Ayacucho basa sus principios en la participación, favoreciendo y propiciando la discusión, la toma de decisiones y la integración en todos los espacios educativos, familiares y comunitarios.</p>
+    </section>
+
+    <section class="equipo-directivo">
+      <h2>Nuestro Equipo</h2>
+      <div class="grid-equipo">
+        
+        <!-- Directora -->
+        <div class="miembro">
+          <img src="https://raw.githubusercontent.com/isabellac2301-jpg/Imagenesculerasdecheche/main/IMG-20261203-WA0092.jpg" alt="Foto de Odalys Monasterio, Directora" />
+          <h3>Odalys Monasterio</h3>
+          <p>Directora</p>
+        </div>
+
+        <!-- Subdirectora -->
+        <div class="miembro">
+          <img src="https://raw.githubusercontent.com/isabellac2301-jpg/Imagenesculerasdecheche/main/IMG-20261203-WA0093.jpg" alt="Foto de Maglene Martínez, Subdirectora" />
+          <h3>Maglene Martínez</h3>
+          <p>Subdirectora</p>
+        </div>
+
+        <!-- Control de Estudio -->
+        <div class="miembro">
+          <img src="https://raw.githubusercontent.com/isabellac2301-jpg/Imagenesculerasdecheche/main/IMG-20261203-WA0089.jpg" alt="Foto de Yenny Velázquez, Control de Estudio" />
+          <h3>Yenny Velázquez</h3>
+          <p>Control de Estudio</p>
+        </div>
+
+        <!-- Bienestar Estudiantil -->
+        <div class="miembro">
+          <img src="https://raw.githubusercontent.com/isabellac2301-jpg/Imagenesculerasdecheche/main/IMG-20261203-WA0090.jpg" alt="Foto de Margarita Salcedo, Bienestar Estudiantil" />
+          <h3>Margarita Salcedo</h3>
+          <p>Bienestar Estudiantil</p>
+        </div>
+
+        <!-- Administración (Aura) -->
+        <div class="miembro">
+          <img src="https://raw.githubusercontent.com/isabellac2301-jpg/Imagenesculerasdecheche/main/IMG-20261203-WA0087.jpg" alt="Foto de Aura Brito, Administración" />
+          <h3>Aura Brito</h3>
+          <p>Administración</p>
+        </div>
+
+        <!-- Secretaria -->
+        <div class="miembro">
+          <img src="https://raw.githubusercontent.com/isabellac2301-jpg/Imagenesculerasdecheche/main/IMG-20261203-WA0088.jpg" alt="Foto de Lienifer Guilarte, Secretaria" />
+          <h3>Lienifer Guilarte</h3>
+          <p>Secretaria</p>
+        </div>
+
+        <!-- Pedagógico Tarde -->
+        <div class="miembro">
+          <img src="https://raw.githubusercontent.com/isabellac2301-jpg/Imagenesculerasdecheche/main/IMG-20261203-WA0091.jpg" alt="Foto de José Díaz, Pedagógico" />
+          <h3>José Díaz</h3>
+          <p>Pedagógico (Tarde)</p>
+        </div>
+      </div>
+
+      <div class="equipo-lista">
+        <h3>Otros miembros del equipo:</h3>
+        <ul>
+          <li><strong>Pedagógico (Mañana):</strong> Yubsy Graterol, Ailen Quijada</li>
+          <li><strong>Administración:</strong> Whiston González, Yorlenys Caraballo, Leira Guilarte</li>
+        </ul>
+      </div>
+    </section>
   </main>
+  <Footer />
 </body>
 </html>
 
 <style>
   .container { max-width: 1200px; margin: 0 auto; padding: var(--space-5) var(--space-2); }
   h1 { margin-bottom: var(--space-4); }
-  h2 { margin-top: var(--space-4); margin-bottom: var(--space-2); color: var(--color-primary); }
-  p { margin-bottom: var(--space-2); line-height: 1.8; }
-  ul { padding-left: var(--space-4); margin-bottom: var(--space-4); }
+  h2 { margin-top: var(--space-5); margin-bottom: var(--space-3); color: var(--color-primary); border-bottom: 2px solid var(--color-bg-alt); padding-bottom: 0.5rem; }
+  h3 { color: var(--color-secondary); margin-top: var(--space-3); margin-bottom: var(--space-1); }
+  p { margin-bottom: var(--space-2); line-height: 1.8; text-align: justify; }
+  
+  .grid-equipo { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-4); margin-top: var(--space-4); }
+  .miembro { text-align: center; background: var(--color-bg-alt); padding: var(--space-3); border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+  .miembro img { width: 150px; height: 150px; object-fit: cover; border-radius: 50%; margin-bottom: var(--space-2); border: 3px solid var(--color-accent-gold); }
+  .miembro h3 { margin: 0; color: var(--color-primary); font-size: 1.2rem; }
+  .miembro p { text-align: center; font-size: 0.9rem; color: #555; margin: 0; }
+  
+  .equipo-lista { background: var(--color-bg-alt); padding: var(--space-3); border-radius: 8px; margin-top: var(--space-4); }
+  .equipo-lista ul { list-style: disc; padding-left: var(--space-3); }
+  .equipo-lista li { margin-bottom: var(--space-1); }
 </style>
