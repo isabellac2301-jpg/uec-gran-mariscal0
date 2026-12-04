@@ -21,7 +21,6 @@ import Footer from '../components/Footer.astro';
       <h2>Feria de Identidad (23 al 27 de Noviembre)</h2>
       <p>Una semana llena de cultura, tradición y aprendizaje sobre nuestras raíces.</p>
       
-      <!-- CARRUSEL DE FERIA -->
       <div class="carrusel-wrapper">
         <button class="carrusel-btn prev" aria-label="Anterior">&#10094;</button>
         <div class="carrusel-track">
@@ -45,14 +44,13 @@ import Footer from '../components/Footer.astro';
       <h2>Revelación de Padrinos (21 de Noviembre)</h2>
       <p>Un momento especial para compartir en familia y celebrar la elección de nuestros padrinos.</p>
       
-      <!-- CARRUSEL DE PADRINOS -->
       <div class="carrusel-wrapper">
         <button class="carrusel-btn prev" aria-label="Anterior">&#10094;</button>
         <div class="carrusel-track">
           <img src="https://raw.githubusercontent.com/isabellac2301-jpg/Imagenesculerasdecheche/main/IMG-20261204-WA0011(1).jpg" alt="Padrinos 1" class="zoomable" loading="lazy" />
           <img src="https://raw.githubusercontent.com/isabellac2301-jpg/Imagenesculerasdecheche/main/IMG-20261204-WA0013.jpg" alt="Padrinos 2" class="zoomable" loading="lazy" />
           <img src="https://raw.githubusercontent.com/isabellac2301-jpg/Imagenesculerasdecheche/main/IMG-20261204-WA0000.jpg" alt="Padrinos 3" class="zoomable" loading="lazy" />
-          <img src="https://raw.githubusercontent.com/isabellac2301-jpg/Imagenesculerasdecheche/main/IMG-20261204-WA0018.jpg" alt="Padrinos 4" class="zoomable" loading="lazy" />
+          <!-- La 4ta foto fue eliminada como pediste -->
           <img src="https://raw.githubusercontent.com/isabellac2301-jpg/Imagenesculerasdecheche/main/IMG-20261204-WA0019.jpg" alt="Padrinos 5" class="zoomable" loading="lazy" />
           <img src="https://raw.githubusercontent.com/isabellac2301-jpg/Experimento-quimica-/main/IMG-20261204-WA0557.jpg" alt="Padrinos 6" class="zoomable" loading="lazy" />
           <img src="https://raw.githubusercontent.com/isabellac2301-jpg/Imagenesculerasdecheche/main/IMG-20261204-WA0031.jpg" alt="Padrinos 7" class="zoomable" loading="lazy" />
@@ -66,7 +64,6 @@ import Footer from '../components/Footer.astro';
       <h2>Experimento Químico (3 de Diciembre)</h2>
       <p>Nuestros estudiantes de Media General demostrando su ingenio y amor por la ciencia.</p>
       
-      <!-- CARRUSEL DE QUÍMICA -->
       <div class="carrusel-wrapper">
         <button class="carrusel-btn prev" aria-label="Anterior">&#10094;</button>
         <div class="carrusel-track">
@@ -79,6 +76,23 @@ import Footer from '../components/Footer.astro';
           <img src="https://raw.githubusercontent.com/isabellac2301-jpg/Experimento-quimica-/main/IMG-20261204-WA0569.jpg" alt="Química 7" class="zoomable" loading="lazy" />
           <img src="https://raw.githubusercontent.com/isabellac2301-jpg/Experimento-quimica-/main/IMG-20261204-WA0571.jpg" alt="Química 8" class="zoomable" loading="lazy" />
           <img src="https://raw.githubusercontent.com/isabellac2301-jpg/Experimento-quimica-/main/IMG-20261204-WA0283(1).jpg" alt="Química 9" class="zoomable" loading="lazy" />
+        </div>
+        <button class="carrusel-btn next" aria-label="Siguiente">&#10095;</button>
+      </div>
+    </section>
+
+    <!-- NUEVA SECCIÓN: Llega Navidad -->
+    <section class="evento">
+      <h2>Llega Navidad</h2>
+      <p>Compartiendo el espíritu navideño y las tradiciones que unen a nuestra familia gran mariscalina.</p>
+      
+      <div class="carrusel-wrapper">
+        <button class="carrusel-btn prev" aria-label="Anterior">&#10094;</button>
+        <div class="carrusel-track">
+          <img src="https://raw.githubusercontent.com/isabellac2301-jpg/Navidad-actividades/main/IMG-20261204-WA0310.jpg" alt="Navidad 1" class="zoomable" loading="lazy" />
+          <img src="https://raw.githubusercontent.com/isabellac2301-jpg/Navidad-actividades/main/IMG-20261204-WA0467.jpg" alt="Navidad 2" class="zoomable" loading="lazy" />
+          <img src="https://raw.githubusercontent.com/isabellac2301-jpg/Navidad-actividades/main/IMG-20261204-WA0480.jpg" alt="Navidad 3" class="zoomable" loading="lazy" />
+          <img src="https://raw.githubusercontent.com/isabellac2301-jpg/Navidad-actividades/main/IMG-20261204-WA0492.jpg" alt="Navidad 4" class="zoomable" loading="lazy" />
         </div>
         <button class="carrusel-btn next" aria-label="Siguiente">&#10095;</button>
       </div>
@@ -110,11 +124,7 @@ import Footer from '../components/Footer.astro';
   .evento p { color: #555; margin-bottom: var(--space-3); }
   
   /* --- ESTILOS DEL CARRUSEL --- */
-  .carrusel-wrapper {
-    position: relative;
-    width: 100%;
-  }
-
+  .carrusel-wrapper { position: relative; width: 100%; }
   .carrusel-track {
     display: flex;
     gap: 15px;
@@ -122,22 +132,18 @@ import Footer from '../components/Footer.astro';
     scroll-snap-type: x mandatory;
     scroll-behavior: smooth;
     padding: 10px 0;
-    /* Ocultar la barra de scroll fea */
     scrollbar-width: none; 
     -ms-overflow-style: none; 
   }
-  
-  .carrusel-track::-webkit-scrollbar {
-    display: none;
-  }
+  .carrusel-track::-webkit-scrollbar { display: none; }
 
   .carrusel-track img { 
-    flex: 0 0 85%; /* Ocupa el 85% del ancho de la pantalla en celular */
+    flex: 0 0 85%; 
     max-width: 320px;
     height: 220px; 
     object-fit: cover; 
     border-radius: 8px; 
-    scroll-snap-align: center; /* Hace que las fotos se centren al deslizar */
+    scroll-snap-align: center; 
     transition: transform 0.3s, box-shadow 0.3s; 
     cursor: pointer;
   }
@@ -147,7 +153,6 @@ import Footer from '../components/Footer.astro';
     box-shadow: 0 8px 16px rgba(23, 37, 90, 0.3); 
   }
 
-  /* Flechas del carrusel */
   .carrusel-btn {
     position: absolute;
     top: 50%;
@@ -286,7 +291,6 @@ import Footer from '../components/Footer.astro';
       const prevBtn = wrapper.querySelector('.carrusel-btn.prev');
       const nextBtn = wrapper.querySelector('.carrusel-btn.next');
       
-      // Calcula cuánto desplazar (el ancho de la imagen + el espacio entre ellas)
       const scrollAmount = track.querySelector('img').clientWidth + 15;
 
       prevBtn.addEventListener('click', () => {
@@ -333,7 +337,6 @@ import Footer from '../components/Footer.astro';
 
     document.querySelectorAll('.zoomable').forEach(img => {
       img.addEventListener('click', (e) => {
-        // Encontrar las imágenes del mismo carrusel
         const track = e.target.closest('.carrusel-track');
         currentGalleryImages = Array.from(track.querySelectorAll('.zoomable'));
         currentIndex = currentGalleryImages.indexOf(e.target);
