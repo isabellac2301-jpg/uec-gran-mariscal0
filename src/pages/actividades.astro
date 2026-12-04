@@ -39,7 +39,7 @@ import Footer from '../components/Footer.astro';
       </div>
     </section>
 
-    <!-- Revelación de Padrinos -->
+    <!-- Revelación de Padrinos (Actualizado) -->
     <section class="evento">
       <h2>Revelación de Padrinos (21 de Noviembre)</h2>
       <p>Un momento especial para compartir en familia y celebrar la elección de nuestros padrinos.</p>
@@ -47,13 +47,11 @@ import Footer from '../components/Footer.astro';
       <div class="carrusel-wrapper">
         <button class="carrusel-btn prev" aria-label="Anterior">&#10094;</button>
         <div class="carrusel-track">
-          <img src="https://raw.githubusercontent.com/isabellac2301-jpg/Imagenesculerasdecheche/main/IMG-20261204-WA0011(1).jpg" alt="Padrinos 1" class="zoomable" loading="lazy" />
-          <img src="https://raw.githubusercontent.com/isabellac2301-jpg/Imagenesculerasdecheche/main/IMG-20261204-WA0013.jpg" alt="Padrinos 2" class="zoomable" loading="lazy" />
-          <img src="https://raw.githubusercontent.com/isabellac2301-jpg/Imagenesculerasdecheche/main/IMG-20261204-WA0000.jpg" alt="Padrinos 3" class="zoomable" loading="lazy" />
-          <!-- La 4ta foto fue eliminada como pediste -->
-          <img src="https://raw.githubusercontent.com/isabellac2301-jpg/Imagenesculerasdecheche/main/IMG-20261204-WA0019.jpg" alt="Padrinos 5" class="zoomable" loading="lazy" />
-          <img src="https://raw.githubusercontent.com/isabellac2301-jpg/Experimento-quimica-/main/IMG-20261204-WA0557.jpg" alt="Padrinos 6" class="zoomable" loading="lazy" />
-          <img src="https://raw.githubusercontent.com/isabellac2301-jpg/Imagenesculerasdecheche/main/IMG-20261204-WA0031.jpg" alt="Padrinos 7" class="zoomable" loading="lazy" />
+          <!-- Se eliminó la foto 1 (WA0011) y la foto 4 (WA0019). Quedan estas: -->
+          <img src="https://raw.githubusercontent.com/isabellac2301-jpg/Imagenesculerasdecheche/main/IMG-20261204-WA0013.jpg" alt="Padrinos 1" class="zoomable" loading="lazy" />
+          <img src="https://raw.githubusercontent.com/isabellac2301-jpg/Imagenesculerasdecheche/main/IMG-20261204-WA0000.jpg" alt="Padrinos 2" class="zoomable" loading="lazy" />
+          <img src="https://raw.githubusercontent.com/isabellac2301-jpg/Experimento-quimica-/main/IMG-20261204-WA0557.jpg" alt="Padrinos 3" class="zoomable" loading="lazy" />
+          <img src="https://raw.githubusercontent.com/isabellac2301-jpg/Imagenesculerasdecheche/main/IMG-20261204-WA0031.jpg" alt="Padrinos 4" class="zoomable" loading="lazy" />
         </div>
         <button class="carrusel-btn next" aria-label="Siguiente">&#10095;</button>
       </div>
@@ -81,7 +79,7 @@ import Footer from '../components/Footer.astro';
       </div>
     </section>
 
-    <!-- NUEVA SECCIÓN: Llega Navidad -->
+    <!-- Navidad -->
     <section class="evento">
       <h2>Llega Navidad</h2>
       <p>Compartiendo el espíritu navideño y las tradiciones que unen a nuestra familia gran mariscalina.</p>
@@ -123,7 +121,6 @@ import Footer from '../components/Footer.astro';
   .evento h2 { color: var(--color-primary); margin-bottom: var(--space-1); font-size: 1.5rem; }
   .evento p { color: #555; margin-bottom: var(--space-3); }
   
-  /* --- ESTILOS DEL CARRUSEL --- */
   .carrusel-wrapper { position: relative; width: 100%; }
   .carrusel-track {
     display: flex;
@@ -178,7 +175,6 @@ import Footer from '../components/Footer.astro';
   .carrusel-btn.prev { left: -5px; }
   .carrusel-btn.next { right: -5px; }
 
-  /* --- ESTILOS DEL MODAL (ZOOM) --- */
   .image-modal {
     border: none;
     background: transparent;
@@ -285,7 +281,6 @@ import Footer from '../components/Footer.astro';
 
 <script>
   document.addEventListener('DOMContentLoaded', () => {
-    // --- LÓGICA DEL CARRUSEL (BOTONES FLECHA) ---
     document.querySelectorAll('.carrusel-wrapper').forEach(wrapper => {
       const track = wrapper.querySelector('.carrusel-track');
       const prevBtn = wrapper.querySelector('.carrusel-btn.prev');
@@ -302,7 +297,6 @@ import Footer from '../components/Footer.astro';
       });
     });
 
-    // --- LÓGICA DEL MODAL DE ZOOM ---
     const modal = document.getElementById('image-modal');
     const modalImg = document.getElementById('modal-img');
     const closeBtn = document.getElementById('close-dialog');
