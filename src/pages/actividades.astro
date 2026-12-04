@@ -48,7 +48,9 @@ import Footer from '../components/Footer.astro';
       <h2>Experimento Químico (3 de Diciembre)</h2>
       <p>Nuestros estudiantes de Media General demostrando su ingenio y amor por la ciencia.</p>
       <div class="galeria">
-        <img src="https://raw.githubusercontent.com/isabellac2301-jpg/Imagenesculerasdecheche/main/IMG-20261204-WA0007.jpg" alt="Experimento Químico" class="zoomable" loading="lazy" />
+        <img src="https://raw.githubusercontent.com/isabellac2301-jpg/Imagenesculerasdecheche/main/IMG-20261204-WA0007.jpg" alt="Experimento Químico 1" class="zoomable" loading="lazy" />
+        <!-- AQUÍ ESTÁ LA FOTO NUEVA -->
+        <img src="https://raw.githubusercontent.com/isabellac2301-jpg/Imagenesculerasdecheche/main/IMG-20261204-WA0028.jpg" alt="Experimento Químico 2" class="zoomable" loading="lazy" />
       </div>
     </section>
 
@@ -96,11 +98,10 @@ import Footer from '../components/Footer.astro';
     position: relative;
   }
   
-  /* Efecto al pasar el dedo por encima */
   .galeria img:hover { 
     transform: translateY(-3px) scale(1.02); 
-    box-shadow: 0 8px 16px rgba(23, 37, 90, 0.3); /* Sombra azul */
-    filter: brightness(1.1); /* Se ilumina un poquito */
+    box-shadow: 0 8px 16px rgba(23, 37, 90, 0.3); 
+    filter: brightness(1.1); 
   }
 
   /* --- ESTILOS DEL MODAL (PANTALLA COMPLETA) --- */
@@ -116,7 +117,7 @@ import Footer from '../components/Footer.astro';
     display: flex;
     align-items: center;
     justify-content: center;
-    backdrop-filter: blur(8px); /* Desenfoque de fondo más elegante */
+    backdrop-filter: blur(8px);
     background-color: rgba(0, 0, 0, 0.9);
   }
 
@@ -140,7 +141,6 @@ import Footer from '../components/Footer.astro';
     animation: zoomIn 0.3s ease;
   }
 
-  /* Contador de imágenes */
   .counter {
     color: white;
     margin-top: 15px;
@@ -152,7 +152,6 @@ import Footer from '../components/Footer.astro';
     border-radius: 20px;
   }
 
-  /* Botones de navegación (Flechas) */
   .nav-btn {
     position: absolute;
     top: 50%;
@@ -177,7 +176,6 @@ import Footer from '../components/Footer.astro';
   #prev-btn { left: 10px; }
   #next-btn { right: 10px; }
 
-  /* Botón para cerrar (la X) */
   .close-btn {
     position: absolute;
     top: 20px;
@@ -215,11 +213,9 @@ import Footer from '../components/Footer.astro';
     let currentGalleryImages = [];
     let currentIndex = 0;
 
-    // Función para mostrar la imagen según el índice
     function showImage(index) {
       if (currentGalleryImages.length === 0) return;
       
-      // Si nos pasamos del final, volvemos al principio
       if (index >= currentGalleryImages.length) currentIndex = 0;
       else if (index < 0) currentIndex = currentGalleryImages.length - 1;
       else currentIndex = index;
@@ -228,7 +224,6 @@ import Footer from '../components/Footer.astro';
       modalImg.alt = currentGalleryImages[currentIndex].alt;
       counter.textContent = `${currentIndex + 1} / ${currentGalleryImages.length}`;
       
-      // Ocultar flechas si solo hay 1 foto
       if (currentGalleryImages.length <= 1) {
         prevBtn.style.display = 'none';
         nextBtn.style.display = 'none';
@@ -240,32 +235,24 @@ import Footer from '../components/Footer.astro';
       }
     }
 
-    // Abrir el modal al tocar una imagen
     document.querySelectorAll('.zoomable').forEach(img => {
       img.addEventListener('click', (e) => {
-        // Buscar todas las imágenes de ESTA misma galería
         const galeria = e.target.closest('.galeria');
         currentGalleryImages = Array.from(galeria.querySelectorAll('.zoomable'));
-        
-        // Encontrar el índice de la imagen que tocamos
         currentIndex = currentGalleryImages.indexOf(e.target);
-        
         showImage(currentIndex);
         modal.showModal();
       });
     });
 
-    // Botones de navegación
     prevBtn.addEventListener('click', () => showImage(currentIndex - 1));
     nextBtn.addEventListener('click', () => showImage(currentIndex + 1));
 
-    // Cerrar modal
     closeBtn.addEventListener('click', () => modal.close());
     modal.addEventListener('click', (e) => {
-      if (e.target === modal) modal.close(); // Cerrar tocando el fondo negro
+      if (e.target === modal) modal.close();
     });
 
-    // Navegación por teclado (para computadoras)
     document.addEventListener('keydown', (e) => {
       if (!modal.open) return;
       if (e.key === 'ArrowLeft') showImage(currentIndex - 1);
@@ -273,7 +260,6 @@ import Footer from '../components/Footer.astro';
       if (e.key === 'Escape') modal.close();
     });
 
-    // --- LÓGICA PARA DESLIZAR CON EL DEDO (SWIPE) ---
     let touchStartX = 0;
     let touchEndX = 0;
 
@@ -287,13 +273,11 @@ import Footer from '../components/Footer.astro';
     }, { passive: true });
 
     function handleSwipe() {
-      const swipeThreshold = 50; // Mínimo de píxeles para considerar un deslizamiento
+      const swipeThreshold = 50; 
       if (touchEndX < touchStartX - swipeThreshold) {
-        // Deslizó a la izquierda (Siguiente foto)
         showImage(currentIndex + 1);
       }
       if (touchEndX > touchStartX + swipeThreshold) {
-        // Deslizó a la derecha (Foto anterior)
         showImage(currentIndex - 1);
       }
     }
