@@ -31,7 +31,6 @@ import Footer from '../components/Footer.astro';
     <!-- Revelación de Padrinos -->
     <section class="evento">
       <h2>Revelación de Padrinos (21 de Noviembre)</h2>
-      <!-- AQUÍ ESTÁ EL TEXTO CAMBIADO -->
       <p>Un momento especial para compartir en familia y celebrar la elección de nuestros padrinos.</p>
       <div class="galeria">
         <img src="https://raw.githubusercontent.com/isabellac2301-jpg/Imagenesculerasdecheche/main/IMG-20261204-WA0011(1).jpg" alt="Revelación de Padrinos 1" class="zoomable" loading="lazy" />
@@ -56,10 +55,21 @@ import Footer from '../components/Footer.astro';
   </main>
   <Footer />
 
-  <!-- SISTEMA DE ZOOM (MODAL) -->
+  <!-- SISTEMA DE ZOOM Y GALERÍA (MODAL) -->
   <dialog id="image-modal" class="image-modal">
     <button id="close-dialog" class="close-btn" aria-label="Cerrar imagen">✖</button>
-    <img id="modal-img" src="" alt="" />
+    
+    <!-- Flecha Izquierda -->
+    <button id="prev-btn" class="nav-btn" aria-label="Imagen anterior">&#10094;</button>
+    
+    <!-- Contenedor de la imagen y contador -->
+    <div class="modal-content">
+      <img id="modal-img" src="" alt="" />
+      <div id="image-counter" class="counter">1 / 1</div>
+    </div>
+
+    <!-- Flecha Derecha -->
+    <button id="next-btn" class="nav-btn" aria-label="Imagen siguiente">&#10095;</button>
   </dialog>
 
 </body>
@@ -73,22 +83,27 @@ import Footer from '../components/Footer.astro';
   .evento h2 { color: var(--color-primary); margin-bottom: var(--space-1); font-size: 1.5rem; }
   .evento p { color: #555; margin-bottom: var(--space-3); }
   
+  /* --- DISEÑO DE LA GALERÍA (MÁS INTERACTIVO) --- */
   .galeria { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
   
   .galeria img { 
     width: 100%; 
     height: 140px; 
     object-fit: cover; 
-    border-radius: 6px; 
-    transition: transform 0.3s, box-shadow 0.3s; 
+    border-radius: 8px; 
+    transition: all 0.3s ease; 
     cursor: pointer;
+    position: relative;
   }
   
+  /* Efecto al pasar el dedo por encima */
   .galeria img:hover { 
-    transform: scale(1.03); 
-    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    transform: translateY(-3px) scale(1.02); 
+    box-shadow: 0 8px 16px rgba(23, 37, 90, 0.3); /* Sombra azul */
+    filter: brightness(1.1); /* Se ilumina un poquito */
   }
 
+  /* --- ESTILOS DEL MODAL (PANTALLA COMPLETA) --- */
   .image-modal {
     border: none;
     background: transparent;
@@ -101,23 +116,68 @@ import Footer from '../components/Footer.astro';
     display: flex;
     align-items: center;
     justify-content: center;
-    backdrop-filter: blur(5px);
-    background-color: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(8px); /* Desenfoque de fondo más elegante */
+    background-color: rgba(0, 0, 0, 0.9);
   }
 
-  .image-modal:not([open]) {
-    display: none;
+  .image-modal:not([open]) { display: none; }
+
+  .modal-content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 95%;
+    max-height: 90vh;
   }
 
   .image-modal img {
-    max-width: 95%;
-    max-height: 85vh;
+    max-width: 100%;
+    max-height: 80vh;
     object-fit: contain;
     border-radius: 8px;
     box-shadow: 0 10px 30px rgba(0,0,0,0.5);
     animation: zoomIn 0.3s ease;
   }
 
+  /* Contador de imágenes */
+  .counter {
+    color: white;
+    margin-top: 15px;
+    font-family: var(--font-subheading);
+    font-size: 1.2rem;
+    letter-spacing: 2px;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 4px 12px;
+    border-radius: 20px;
+  }
+
+  /* Botones de navegación (Flechas) */
+  .nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    border: none;
+    font-size: 1.5rem;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.3s;
+    z-index: 10;
+    backdrop-filter: blur(4px);
+  }
+
+  .nav-btn:hover { background: rgba(255, 255, 255, 0.5); }
+  #prev-btn { left: 10px; }
+  #next-btn { right: 10px; }
+
+  /* Botón para cerrar (la X) */
   .close-btn {
     position: absolute;
     top: 20px;
@@ -125,9 +185,9 @@ import Footer from '../components/Footer.astro';
     background: white;
     color: #17255A;
     border: none;
-    font-size: 1.5rem;
-    width: 45px;
-    height: 45px;
+    font-size: 1.2rem;
+    width: 40px;
+    height: 40px;
     border-radius: 50%;
     cursor: pointer;
     display: flex;
@@ -135,10 +195,6 @@ import Footer from '../components/Footer.astro';
     justify-content: center;
     box-shadow: 0 2px 10px rgba(0,0,0,0.3);
     z-index: 10;
-  }
-
-  .close-btn:hover {
-    background: #f0f0f0;
   }
 
   @keyframes zoomIn {
@@ -152,24 +208,94 @@ import Footer from '../components/Footer.astro';
     const modal = document.getElementById('image-modal');
     const modalImg = document.getElementById('modal-img');
     const closeBtn = document.getElementById('close-dialog');
-    const zoomableImages = document.querySelectorAll('.zoomable');
+    const prevBtn = document.getElementById('prev-btn');
+    const nextBtn = document.getElementById('next-btn');
+    const counter = document.getElementById('image-counter');
+    
+    let currentGalleryImages = [];
+    let currentIndex = 0;
 
-    zoomableImages.forEach(img => {
-      img.addEventListener('click', () => {
-        modalImg.src = img.src;
-        modalImg.alt = img.alt;
+    // Función para mostrar la imagen según el índice
+    function showImage(index) {
+      if (currentGalleryImages.length === 0) return;
+      
+      // Si nos pasamos del final, volvemos al principio
+      if (index >= currentGalleryImages.length) currentIndex = 0;
+      else if (index < 0) currentIndex = currentGalleryImages.length - 1;
+      else currentIndex = index;
+
+      modalImg.src = currentGalleryImages[currentIndex].src;
+      modalImg.alt = currentGalleryImages[currentIndex].alt;
+      counter.textContent = `${currentIndex + 1} / ${currentGalleryImages.length}`;
+      
+      // Ocultar flechas si solo hay 1 foto
+      if (currentGalleryImages.length <= 1) {
+        prevBtn.style.display = 'none';
+        nextBtn.style.display = 'none';
+        counter.style.display = 'none';
+      } else {
+        prevBtn.style.display = 'flex';
+        nextBtn.style.display = 'flex';
+        counter.style.display = 'block';
+      }
+    }
+
+    // Abrir el modal al tocar una imagen
+    document.querySelectorAll('.zoomable').forEach(img => {
+      img.addEventListener('click', (e) => {
+        // Buscar todas las imágenes de ESTA misma galería
+        const galeria = e.target.closest('.galeria');
+        currentGalleryImages = Array.from(galeria.querySelectorAll('.zoomable'));
+        
+        // Encontrar el índice de la imagen que tocamos
+        currentIndex = currentGalleryImages.indexOf(e.target);
+        
+        showImage(currentIndex);
         modal.showModal();
       });
     });
 
-    closeBtn.addEventListener('click', () => {
-      modal.close();
+    // Botones de navegación
+    prevBtn.addEventListener('click', () => showImage(currentIndex - 1));
+    nextBtn.addEventListener('click', () => showImage(currentIndex + 1));
+
+    // Cerrar modal
+    closeBtn.addEventListener('click', () => modal.close());
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) modal.close(); // Cerrar tocando el fondo negro
     });
 
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal) {
-        modal.close();
-      }
+    // Navegación por teclado (para computadoras)
+    document.addEventListener('keydown', (e) => {
+      if (!modal.open) return;
+      if (e.key === 'ArrowLeft') showImage(currentIndex - 1);
+      if (e.key === 'ArrowRight') showImage(currentIndex + 1);
+      if (e.key === 'Escape') modal.close();
     });
+
+    // --- LÓGICA PARA DESLIZAR CON EL DEDO (SWIPE) ---
+    let touchStartX = 0;
+    let touchEndX = 0;
+
+    modal.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    modal.addEventListener('touchend', (e) => {
+      touchEndX = e.changedTouches[0].screenX;
+      handleSwipe();
+    }, { passive: true });
+
+    function handleSwipe() {
+      const swipeThreshold = 50; // Mínimo de píxeles para considerar un deslizamiento
+      if (touchEndX < touchStartX - swipeThreshold) {
+        // Deslizó a la izquierda (Siguiente foto)
+        showImage(currentIndex + 1);
+      }
+      if (touchEndX > touchStartX + swipeThreshold) {
+        // Deslizó a la derecha (Foto anterior)
+        showImage(currentIndex - 1);
+      }
+    }
   });
 </script>
